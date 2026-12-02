@@ -1,11 +1,12 @@
 
 FROM php:8.4-apache
 
-# Instalar dependencias del sistema
+# Instalar dependencias del sistema y certificados SSL
 RUN apt-get update && apt-get install -y \
-    git unzip zip curl \
+    git unzip zip curl ca-certificates \
     libpng-dev libjpeg-dev libfreetype6-dev \
     libzip-dev libicu-dev libonig-dev \
+    && update-ca-certificates \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install \
        pdo_mysql mbstring exif pcntl bcmath gd zip intl opcache \
