@@ -27,8 +27,9 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Inicio de sesión correcto',
-            'user' => $user,
-            'roles' => $user->getRoleNames(),
+            'user' => array_merge($user->toArray(), [
+                'roles' => $user->getRoleNames()->toArray(),
+            ]),
             'token' => $token,
         ]);
     }
