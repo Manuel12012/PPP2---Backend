@@ -10,7 +10,9 @@ return [
         'https://ppp-2-frontend.vercel.app',
     ],
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => [
+        '#^https://ppp-2-frontend-[a-z0-9]+-manuel-09f4\.vercel\.app$#',
+    ],
 
     'allowed_headers' => ['*'],
 
