@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\IncidentController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\RecommendationController;
 
 // Autenticación pública
 Route::post('/login', [AuthController::class, 'login']);
@@ -29,7 +30,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::apiResource('users', UserController::class);
 });
 
-// Autenticados (cualquier rol): DESPUÉS
+// Autenticados (cualquier rol)
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
@@ -37,4 +38,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/github/connect', [GithubController::class, 'connect']);
     Route::apiResource('projects', ProjectController::class);
     Route::apiResource('reports', ReportController::class);
+
+    Route::get('/recommendations', [RecommendationController::class, 'index']);
+    Route::post('/recommendations/generate', [RecommendationController::class, 'generate']);
 });

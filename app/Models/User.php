@@ -45,4 +45,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Incident::class);
     }
+
+    public function recommendations(): HasMany
+    {
+        return $this->hasMany(
+            Recommendation::class,
+            'created_by'
+        );
+    }
 }

@@ -25,4 +25,9 @@ class Report extends Model
     {
         return $this->belongsTo(Project::class);
     }
+
+    public function recommendations(): HasMany
+    {
+        return $this->hasMany(Recommendation::class);
+    }
 }

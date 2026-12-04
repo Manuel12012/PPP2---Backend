@@ -1,0 +1,18 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-app
+    ports:
+      - "8080:10000"
+    environment:
+      PORT: 10000
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    restart: unless-stopped
+
+volumes:
+  vendor:
